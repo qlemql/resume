@@ -2,5 +2,5 @@
   "name": "taehyun-public-resume",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node scripts/build.mjs" }
+  "scripts": { "build:legacy": "node scripts/build.mjs" }
 }

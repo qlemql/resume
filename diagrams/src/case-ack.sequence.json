@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "준비 완료 신호를 받은 뒤에만 보이는 광고",
+    "locale": "ko",
+    "output": "diagrams/build/case-ack.html",
+    "visual_preset": "blueprint",
+    "feedback_links": false,
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "order_app",
+      "type": "frontend",
+      "label": "주문 앱",
+      "sublabel": "Vue · 노출 게이트"
+    },
+    {
+      "id": "ad_module",
+      "type": "frontend",
+      "label": "광고 모듈",
+      "sublabel": "React · iframe"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 230,
+      "label": "정상 · ACK를 받은 뒤에만 노출"
+    },
+    {
+      "from": 240,
+      "to": 320,
+      "label": "응답 없음 · 시간 초과 후 숨긴 채 복구"
+    },
+    {
+      "from": 330,
+      "to": 410,
+      "label": "광고 전환 · 종료와 다음 대기를 분리"
+    }
+  ],
+  "messages": [
+    {
+      "id": "action",
+      "from": "order_app",
+      "to": "ad_module",
+      "y": 175,
+      "label": "광고 액션 전송 · iframe은 숨긴 채 유지",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ack",
+      "from": "ad_module",
+      "to": "order_app",
+      "y": 210,
+      "label": "송출 준비 ACK → 이때 노출",
+      "variant": "return"
+    },
+    {
+      "id": "action_timeout",
+      "from": "order_app",
+      "to": "ad_module",
+      "y": 265,
+      "label": "광고 액션 전송 · 응답 시간 초과",
+      "variant": "emphasis"
+    },
+    {
+      "id": "late_ack",
+      "from": "ad_module",
+      "to": "order_app",
+      "y": 300,
+      "label": "늦게 도착한 ACK → 다시 노출하지 않음",
+      "variant": "dashed"
+    },
+    {
+      "id": "close",
+      "from": "ad_module",
+      "to": "order_app",
+      "y": 355,
+      "label": "이전 광고 종료(CLOSE)",
+      "variant": "return"
+    },
+    {
+      "id": "next_action",
+      "from": "order_app",
+      "to": "ad_module",
+      "y": 390,
+      "label": "다음 광고 액션 · ACK 대기는 지우지 않음",
+      "variant": "emphasis"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "order_app",
+      "from": 170,
+      "to": 396,
+      "type": "frontend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "기여 범위",
+      "items": [
+        "ACK 방식은 광고팀과 협의해 도입",
+        "주문 앱 측 노출 게이트 구현과 회귀 테스트"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "고친 문제",
+      "items": [
+        "준비되지 않은 광고가 메뉴판을 덮어 터치를 막음",
+        "종료 메시지가 다음 ACK 대기를 지워 송출이 누락됨"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "41초마다 반복된 주문 조회",
+    "locale": "ko",
+    "output": "diagrams/build/case-loop.html",
+    "visual_preset": "blueprint",
+    "feedback_links": false,
+    "quality_profile": "showcase",
+    "viewBox": [
+      760,
+      480
+    ],
+    "column_fit": "spread"
+  },
+  "participants": [
+    {
+      "id": "order_app",
+      "type": "frontend",
+      "label": "주문 앱",
+      "sublabel": "Vue · 매장 태블릿"
+    },
+    {
+      "id": "ad_module",
+      "type": "frontend",
+      "label": "광고 모듈",
+      "sublabel": "React · iframe"
+    },
+    {
+      "id": "order_api",
+      "type": "backend",
+      "label": "주문 조회 API",
+      "sublabel": "주문 서버"
+    },
+    {
+      "id": "logs",
+      "type": "database",
+      "label": "OpenSearch",
+      "sublabel": "요청 로그"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 360,
+      "label": "한 주기 · 관측 간격 약 41초"
+    }
+  ],
+  "messages": [
+    {
+      "id": "idle_ad",
+      "from": "order_app",
+      "to": "ad_module",
+      "y": 175,
+      "label": "30초 유휴 → 광고 실행",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ad_end",
+      "from": "ad_module",
+      "to": "order_app",
+      "y": 215,
+      "label": "기본 이미지 10초 재생 후 종료",
+      "variant": "return"
+    },
+    {
+      "id": "requery",
+      "from": "order_app",
+      "to": "order_api",
+      "y": 255,
+      "label": "광고 종료 → 주문 다시 조회",
+      "variant": "emphasis"
+    },
+    {
+      "id": "log_write",
+      "from": "order_api",
+      "to": "logs",
+      "y": 295,
+      "label": "조회 요청 기록",
+      "variant": "dashed"
+    },
+    {
+      "id": "restart",
+      "from": "order_api",
+      "to": "order_app",
+      "y": 335,
+      "label": "응답 · 30초 타이머 다시 시작",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "order_app",
+      "from": 170,
+      "to": 341,
+      "type": "frontend"
+    },
+    {
+      "participant": "ad_module",
+      "from": 175,
+      "to": 221,
+      "type": "frontend"
+    },
+    {
+      "participant": "order_api",
+      "from": 255,
+      "to": 341,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "원인을 찾은 방법",
+      "items": [
+        "AI로 OpenSearch 로그를 분석해 약 41초의 반복 간격을 찾음",
+        "주문 앱·광고 모듈 코드와 매장 설정을 대조"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "제안한 정책 변경",
+      "items": [
+        "기본 이미지 대신 기존 뉴스 콘텐츠를 계속 재생",
+        "광고팀이 두 매장에 적용"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "같은 일요일 비교",
+      "items": [
+        "두 매장 주문 조회 합계 40,148건 → 3,724건",
+        "90.7% 감소"
+      ]
+    }
+  ]
+}

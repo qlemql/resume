@@ -1,139 +1,264 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Taehyun Kim · Frontend Engineer</title><meta name="description" content="Frontend engineer building booking, payment, and store-management products with React and TypeScript. I trace problems across connected services through code and production logs, then work with the responsible teams to resolve them. At T-order, I have developed order-tablet and advertising integrations, shared AI tools, and a bot for searching team work history. I also implement the APIs and database changes needed to deliver features.">
-<link rel="stylesheet" href="/styles.css">
+<title>Taehyun Kim · Software Engineer</title><meta name="description" content="Frontend-focused Software Engineer since 2021 building booking and payment products, store webviews, and internal tools with React and TypeScript. Skilled at narrowing cross-system issues using code and production logs, migrating legacy admin screens to React (BFF), and improving client authentication architecture.">
+<style>@font-face { font-family: Pretendard; font-style: normal; font-weight: 400; font-display: swap; src: url('https://resume-swart-phi-32.vercel.app/assets/Pretendard-Regular.woff2') format('woff2'); }
+@font-face { font-family: Pretendard; font-style: normal; font-weight: 700; font-display: swap; src: url('https://resume-swart-phi-32.vercel.app/assets/Pretendard-Bold.woff2') format('woff2'); }
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; color: #222222; background: #eef1f4; --accent: #294b6b; --muted: #59636e; --line: #d1d5db; }
+body { margin: 0; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+nav { max-width: 1040px; margin: 24px auto; display: flex; justify-content: flex-end; align-items: center; gap: 24px; padding: 0 8px; font-size: 14px; }
+nav a:last-child { background: var(--accent); color: white; padding: 9px 18px; border-radius: 5px; text-decoration: none; font-weight: 700; }
+main { max-width: 1040px; margin: 0 auto 64px; padding: 58px 64px; background: white; border-top: 6px solid var(--accent); box-shadow: 0 8px 40px #233b5010; }
+h1,h2,h3,h4,h5,p { margin: 0; }
+h1 { font-size: 50px; line-height: 1.15; letter-spacing: -.04em; }
+h2 { font-size: 13px; letter-spacing: .07em; color: var(--accent); text-transform: uppercase; border-top: 3px solid var(--accent); padding-top: 12px; line-height: 1.5; }
+h3 { font-size: 27px; line-height: 1.35; letter-spacing: -.025em; }
+h4 { display: flex; align-items: baseline; gap: 12px; font-size: 19px; line-height: 1.5; color: var(--accent); margin-bottom: 12px; letter-spacing: -.015em; }
+h5 { font-size: 11px; letter-spacing: .03em; color: var(--accent); margin-bottom: 4px; }
+p + p { margin-top: 8px; }
+ul { padding-left: 19px; margin: 12px 0; } li + li { margin-top: 9px; } li::marker { color: #8094a8; }
+main > section { display: grid; grid-template-columns: 112px minmax(0,1fr); column-gap: 32px; margin-top: 48px; }
+main > section > h2 { grid-column: 1; grid-row: 1 / span 50; align-self: start; }
+main > section > :not(h2) { grid-column: 2; min-width: 0; }
+.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+.role { font-size: 20px; color: var(--accent); margin-top: 12px; }
+.contact { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; }
+.contact a { color: var(--muted); }
+#summary { margin-top: 32px; }
+#summary > p { font-size: 17px; line-height: 1.85; }
+.muted { color: var(--muted); font-size: 13px; }
+.experience + .experience { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 44px; }
+.experience > header { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+.period { flex-shrink: 0; max-width: 46%; text-align: right; line-height: 1.6; }
+.job-role { font-size: 14px; font-weight: 700; margin-top: 7px; }
+.experience > .muted { margin-top: 2px; }
+.company-summary { margin-top: 16px; padding-left: 16px; border-left: 2px solid #cbd7e2; }
+.project { margin-top: 30px; }
+.project-number { font-size: 12px; font-weight: 400; color: #6a7d90; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.project-context { color: var(--muted); font-size: 15px; line-height: 1.75; }
+.detail { margin-top: 12px; }
+.result { padding: 12px 16px; background: #f1f5f8; border-left: 3px solid #8aa2b8; font-size: 14px; line-height: 1.7; }
+.result strong { color: var(--accent); }
+.extra { border-top: 1px dashed var(--line); padding-top: 20px; }
+.extra h4 { font-size: 16px; }
+.education + .education { margin-top: 20px; }
+.education h3 { font-size: 18px; }
+dl { margin: 0; }
+dl > div { display: grid; grid-template-columns: 125px minmax(0,1fr); gap: 20px; padding: 12px 0; border-bottom: 1px solid #e5e9ed; }
+dl > div:first-child { padding-top: 0; } dt { font-size: 14px; font-weight: 700; } dd { margin: 0; font-size: 14px; }
+#side-projects > .project { margin-top: 0; padding: 22px 24px; border: 1px solid #dce3ea; border-radius: 6px; }
+#side-projects > .project + .project { margin-top: 16px; }
+#side-projects h3 { font-size: 21px; margin-bottom: 10px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; margin-top: 14px; }
+@media (max-width: 800px) {
+  main { padding: 38px 28px; } nav { padding: 0 20px; }
+  main > section { grid-template-columns: 80px minmax(0,1fr); column-gap: 22px; }
+  .intro { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .contact { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 6px 20px; }
+  .experience > header { display: block; } .period { max-width: none; text-align: left; margin-top: 6px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 15px; } main { padding: 30px 22px; margin-bottom: 0; } nav { margin: 16px 0; }
+  h1 { font-size: 42px; } h3 { font-size: 25px; } h4 { font-size: 18px; }
+  main > section { display: block; margin-top: 38px; }
+  h2 { display: inline-block; min-width: 64px; margin-bottom: 24px; padding-top: 9px; }
+  #summary > p { font-size: 16px; }
+  .company-summary { padding-left: 12px; }
+  dl > div { grid-template-columns: 1fr; gap: 4px; }
+  #side-projects > .project { padding: 18px; }
+}
+@media print {
+  @page { size: A4; margin: 14mm 16mm 15mm; }
+  :root { background: white; }
+  body { background: white; font-size: 10.5pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  nav { display: none; } main { padding: 0; border: 0; margin: 0; max-width: none; box-shadow: none; }
+  .intro { padding: 4mm 0; border-top: 1.2mm solid var(--accent); gap: 5mm; }
+  h1 { font-size: 30pt; } .role { font-size: 12pt; margin-top: 2mm; }
+  .contact { font-size: 9pt; } .contact a { text-decoration: none; }
+  main > section { display: block; margin-top: 5mm; }
+  h2 { display: block; border-top: 0; border-bottom: 1px solid var(--line); padding: 0 0 1.5mm; margin-bottom: 3mm; font-size: 10pt; letter-spacing: .07em; }
+  #summary { margin-top: 4mm; } #summary > p { font-size: 10.5pt; line-height: 1.5; }
+  h3 { font-size: 16pt; } h4 { font-size: 12pt; gap: 2.5mm; margin-bottom: 2mm; } h5 { font-size: 8pt; margin-bottom: .8mm; }
+  .project-number { font-size: 8pt; }
+  .muted,.links { font-size: 9pt; } .job-role { font-size: 9pt; margin-top: 1mm; }
+  .experience > .muted { margin-top: .5mm; }
+  .company-summary { margin-top: 2mm; padding-left: 3mm; }
+  p + p { margin-top: 1.5mm; }
+  .experience + .experience { margin-top: 6mm; padding-top: 4mm; }
+  .project { margin-top: 5mm; break-inside: avoid; } .detail { margin-top: 2mm; }
+  .project-context { font-size: 10pt; line-height: 1.5; }
+  .result { font-size: 10pt; line-height: 1.5; padding: 2mm 3mm; border-left-width: .6mm; }
+  ul { margin: 2mm 0; padding-left: 5mm; } li + li { margin-top: 1.5mm; }
+  .extra { padding-top: 3mm; } .extra h4 { font-size: 11pt; }
+  h2,h3,h4,h5,.experience > header,.job-role,.experience > .muted,.company-summary { break-after: avoid; }
+  p,li { orphans: 3; widows: 3; } .education,#skills,.experience.compact { break-inside: avoid; }
+  #skills { break-before: page; }
+  dl { display: table; width: 100%; border-collapse: collapse; }
+  dl > div { display: table-row; border: 0; }
+  dt,dd { display: table-cell; vertical-align: top; padding: 1mm 0; font-size: 9.5pt; }
+  dt { width: 33mm; padding-right: 3mm; }
+  #side-projects > .project { padding: 0; border: 0; margin-top: 3mm; }
+  #side-projects > .project + .project { margin-top: 4mm; }
+  #side-projects h3 { font-size: 12pt; margin-bottom: 1mm; }
+  .links { margin-top: 1.5mm; gap: 2mm 5mm; }
+  .education h3 { font-size: 11pt; } .education + .education { margin-top: 3mm; }
+}
+@media print{#featured{display:none!important}}
+.career-line { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media print {
+  .skip-link,.film-bar,.film-index,.film-diagram,.film-works,.film-works-toggle,.read-projects,.case-evidence { display: none !important; }
+  .film-title { padding: 4mm 0; border-top: 1.2mm solid var(--accent); }
+  .film-title .career-line { margin-top: 1mm; font-size: 9pt; }
+  .film-bio { margin-top: 3mm; font-size: 10.5pt; line-height: 1.5; }
+  .film-title-links .contact { display: flex; flex-direction: row; gap: 5mm; margin-top: 2mm; }
+  .film-content > section { display: block; margin-top: 5mm; }
+  .company-reading > .muted { margin-top: .5mm; }
+}
+</style>
 <link rel="canonical" href="https://resume-swart-phi-32.vercel.app/en.html">
 <link rel="alternate" hreflang="ko" href="https://resume-swart-phi-32.vercel.app/">
 <link rel="alternate" hreflang="en" href="https://resume-swart-phi-32.vercel.app/en.html">
-</head><body>
-<nav aria-label="Resume navigation"><a href="/" lang="ko">한국어</a><a href="/resume-en.pdf">Download PDF</a></nav>
-<main><header class="intro"><div class="identity"><h1>Taehyun Kim</h1><p class="role">Frontend Engineer</p></div><p class="contact"><a href="mailto:taehyun_fe@naver.com">taehyun_fe@naver.com</a><a href="https://github.com/qlemql">github.com/qlemql</a></p></header>
-<section id="summary"><h2>Summary</h2><p>Frontend engineer building booking, payment, and store-management products with React and TypeScript. I trace problems across connected services through code and production logs, then work with the responsible teams to resolve them. At T-order, I have developed order-tablet and advertising integrations, shared AI tools, and a bot for searching team work history. I also implement the APIs and database changes needed to deliver features.</p></section>
+<link rel="stylesheet" href="cinema.css" media="screen"><script defer src="cinema.js"></script></head><body><a class="skip-link" href="#featured">Skip to content</a>
+<nav aria-label="Resume navigation"><a href="#experience">Experience</a><a href="index.html" lang="ko">한국어</a><a href="resume-en.pdf">Download PDF</a></nav>
+<main><header class="intro"><div class="identity"><h1>Taehyun Kim</h1><p class="role">Software Engineer</p><p class="career-line">Frontend Engineer since Dec 2021 · Lighthouse · Riad · T-order</p></div><p class="contact"><a href="mailto:taehyun_fe@naver.com">taehyun_fe@naver.com</a><a href="https://github.com/qlemql">github.com/qlemql</a></p></header>
+<section id="featured"><h2>Featured Cases</h2><div class="cards"><a class="case" href="#case-loop"><div class="bodycase"><h3>Order queries repeating every 41 seconds</h3><p>Traced a feedback loop between the ordering app idle timer and default ad closing, then proposed a policy change to the ad team.</p><p class="case-result">Matching-Sunday queries across two stores: 40,148 → 3,724</p></div><span class="goto">Read case ↘</span></a><a class="case" href="#case-ack"><div class="bodycase"><h3>Ads blocking menu touch before ready</h3><p>Implemented an ACK readiness gate on the ordering app side with timeout recovery and late-ACK handling.</p><p class="case-result">Shipped to production · added state regression tests</p></div><span class="goto">Read case ↘</span></a><a class="case" href="#case-request"><figure class="case-evidence evidence-form">
+  <figcaption>Before &amp; after trip options <small>reconstructed</small></figcaption>
+  <div class="form-comparison">
+    <div class="form-state"><strong>Before</strong><div class="base-ria-layout"><span>Prompt</span><span>~12 schedule options on the right</span></div></div>
+    <div class="form-state"><strong>After</strong><dl><div><dt>Hotel</dt><dd>Stay criteria</dd></div><div><dt>Guests</dt><dd>Party size</dd></div><div><dt>Breakfast</dt><dd>Included or not</dd></div></dl></div>
+  </div>
+</figure><div class="bodycase"><h3>Restructuring hotel quote request input</h3><p>Grouped ~12 scattered trip options into Hotel, Guests, and Breakfast, with per-field editing after generation.</p><p class="case-result">Average form completion time: &gt;10 min → ≤3 min</p></div><span class="goto">Read case ↘</span></a></div></section>
+<section id="summary"><h2>Summary</h2><p>Since 2021, I have built booking and payment products and store-facing webviews with React and TypeScript. In multi-service environments, I trace cross-team issues using code and production logs and align on practical fixes. At T-order, I worked on tablet ordering–ad module integration, legacy admin migration to React (BFF), client authentication architecture improvements, and internal AI tooling.</p></section>
 <section id="experience"><h2>Experience</h2><article class="experience" id="company-0">
-<header><h3>T-order</h3><p class="muted period">Mar 2026 - Present</p></header>
-<p class="job-role">Frontend Engineer</p><p class="muted">Ad Platform team → Frontend Chapter</p>
-<p class="company-summary">At a restaurant table-ordering platform, I worked on the ad admin, an owner-facing React webview, and the integration between the Vue ordering app and React advertising module. My work also covers production issues and team tooling. Since November 2026, I have also been developing a new internal ordering product.</p>
-<section class="project">
-<h4><span class="project-number" aria-hidden="true">01</span>Order and advertising integration</h4>
-<p class="project-context">A React advertising module inside the Vue ordering app could block menu interaction before it was ready. State handling between ads could also cause the next ad to be skipped.</p>
+<header><h3>T-order</h3><p class="muted period">2026.03 - Present</p></header>
+<p class="job-role">Frontend Engineer</p><p class="muted">Ad Platform Team → Frontend Chapter</p>
+<p class="company-summary">Operated the ad admin on the Ad Platform Team and built an owner-facing React webview alongside Vue ordering app / React ad module integration. After joining the Frontend Chapter, I led legacy admin migration to React (BFF), client authentication architecture improvements, large-scale log analysis, on-device testing, and team developer tooling.</p>
+<section class="project" id="case-ack">
+<h4><span class="project-number" aria-hidden="true">01</span>Order &amp; ad module communication and display rules</h4>
+<p class="project-context">A React ad iframe inside the Vue ordering app blocked touch input before becoming ready and dropped subsequent simulcast ads due to state race conditions.</p>
 <div class="detail work"><ul>
-  <li>Separated iframe creation from display, showing ads only after a ready acknowledgement (ACK). Handled timeouts and late ACKs, and separated the previous ad’s closing state from the next pending response, with regression tests.</li>
-  <li>Fixed postMessage failures by converting Vue reactive objects to plain objects in the shared sender. Agreed on prepaid and postpaid ad-display rules with the PM, preventing reloads during payment and ads over the cart.</li>
+  <li>Separated iframe creation from visibility and gated display on a readiness ACK, handling timeouts, late ACKs, and separating previous-ad teardown from the next pending wait with regression tests.</li>
+  <li>Fixed postMessage serialization failures of Vue reactive objects in the shared sender, aligned prepaid/postpaid display rules with PM, and blocked auto-reloads during payment and ads over an open cart.</li>
 </ul></div>
-<div class="detail result"><h5>Outcome / status</h5><p>Owned the ordering-app implementation and QA through production release. Based on a 95-second p99 first POS response, adjusted the acceptance wait from 60 seconds to at most five minutes.</p></div>
+<div class="detail result"><h5>Outcome</h5><p>Owned the ordering-app implementation and QA through production release. Raised POS acceptance wait from 60s to up to 5 minutes based on a measured 95s p99 first response.</p></div>
 </section>
 <section class="project">
-<h4><span class="project-number" aria-hidden="true">02</span>Owner-facing React webview</h4>
-<p class="project-context">Owned frontend development for extending store search and sales-report requests from a KakaoTalk chatbot into a webview.</p>
+<h4><span class="project-number" aria-hidden="true">02</span>Owner-facing React webview built 0→1</h4>
+<p class="project-context">Sole frontend engineer extending store search and sales-report requests from a KakaoTalk chatbot into a webview.</p>
 <div class="detail work"><ul>
-  <li>Investigated authentication across the backends and agreed on a shared design with their developers. Kept tokens on the server and passed a session ID through the webview’s shared API client.</li>
-  <li>Built search, report requests, and campaign-specific store selection with React, TypeScript, and TanStack Query. Used MSW to check screens without live APIs, prevented duplicate submissions during Korean IME input, and validated external entry URLs.</li>
+  <li>Surveyed backend auth schemes and agreed on server-side token management with session-ID forwarding in a shared API client.</li>
+  <li>Built search, report requests, and campaign store selection with React, TypeScript, and TanStack Query, adding MSW mocking, IME duplicate-submit prevention, and allowed-host validation.</li>
 </ul></div>
-<div class="detail result"><h5>Outcome / status</h5><p>Shipped store search and report requests, then added store selection for owners entering through campaign links.</p></div>
+<div class="detail result"><h5>Outcome</h5><p>Shipped store search and report requests, then extended the flow for campaign-link store selection.</p></div>
+</section>
+<section class="project" id="case-loop">
+<h4><span class="project-number" aria-hidden="true">03</span>Root-causing order query surges and policy validation</h4>
+<p class="project-context">Investigated surging cart/order query traffic coming from store tablets.</p>
+<div class="detail work"><ul>
+  <li>Analyzed OpenSearch logs to find a ~41-second repeat interval and cross-checked ordering app, ad module, and store config to uncover a loop between a 30s idle timer and a 10s default image.</li>
+  <li>Proposed continuously playing existing news content instead of the default image with the ad team, then compared matching-Sunday logs before and after the ad team's rollout in two stores.</li>
+</ul></div>
+<div class="detail result"><h5>Outcome</h5><p>Matching-Sunday order queries across the two stores dropped <strong>90.7%</strong> (40,148 → 3,724) while order submissions held steady or increased.</p></div>
+</section>
+<section class="project" id="case-bot">
+<h4><span class="project-number" aria-hidden="true">04</span>Internal work-history Slack bot</h4>
+<p class="project-context">Designed and operated a Python Slack bot answering frontend work-history questions across Confluence, Jira, and Git for 5 frontend engineers.</p>
+<div class="detail work"><ul>
+  <li>Authored Python code with AI coding tools while owning the BM25 candidate retrieval pipeline, LLM grounded-answer flow, and accuracy verification.</li>
+  <li>Fixed cross-product deployment history mixing from real user feedback and expanded topic rules so prepaid-payment queries include related ordering, store-admin, and payment docs.</li>
+</ul></div>
+<div class="detail result"><h5>Outcome</h5><p>Expanded indexed docs from 143 to 261, retuned candidate shortlist size to verify recall, and added reconnect recovery and read-failure alerts.</p></div>
 </section>
 <section class="project">
-<h4><span class="project-number" aria-hidden="true">03</span>Tracing repeated order queries</h4>
-<p class="project-context">Investigated repeated spikes in order-query requests from store tablets.</p>
+<h4><span class="project-number" aria-hidden="true">05</span>Team AI tooling and release verification</h4>
+<p class="project-context">Packaged personal review, release, and documentation-check skills for team use.</p>
 <div class="detail work"><ul>
-  <li>Used AI to analyze OpenSearch logs, identified a roughly 41-second interval, and checked both codebases and store settings. Traced the loop to a 30-second idle timer and a 10-second default image.</li>
-  <li>Reviewed the operating policy with the advertising team and proposed continuously playing existing news content instead of the default image. After the team applied the change to two stores, compared logs for matching weekdays.</li>
+  <li>Shared Claude Code skills in the team repository with per-repo command/branch configuration and CI checks for manifest, version, and secrets.</li>
+  <li>Verified policy docs against actual code, fixed release-status misjudgments by cross-checking deployment logs and tags, and fixed a duplicate-transaction bug caught during peer PR review.</li>
 </ul></div>
-<div class="detail result"><h5>Outcome / status</h5><p>Matching-Sunday query totals across the two stores fell from 40,148 to 3,724, a <strong>90.7%</strong> reduction.</p></div>
+<div class="detail result"><h5>Outcome</h5><p>Used the custom release skill across 2 regular releases and 1 hotfix, and added lint, typecheck, and build gates to ad-admin releases.</p></div>
 </section>
 <section class="project">
-<h4><span class="project-number" aria-hidden="true">04</span>Slack bot for team work history</h4>
-<p class="project-context">Planned, built, and operated a Python Slack bot that answers questions using work records in Confluence, Jira, and Git. It is used by five frontend team members.</p>
+<h4><span class="project-number" aria-hidden="true">06</span>Legacy admin React (BFF) migration, auth improvement, and large-scale log analysis</h4>
+<p class="project-context">In Nov–Dec 2026, migrated legacy Vue admin features to the new React admin, removed static client tokens, audited internal CVEs, and analyzed large-scale logs for product policy decisions.</p>
 <div class="detail work"><ul>
-  <li>Implemented the bot with AI coding tools and designed a retrieval flow that narrows topic-based candidates with BM25, then lets an LLM select relevant documents and answer from those sources.</li>
-  <li>Fixed answers that mixed in deployment history from another product, based on user feedback. Adjusted retrieval rules so prepaid-payment questions search the necessary ordering, store-management, and payment documents together.</li>
+  <li>Migrated the recommended-products settings screen from the legacy Vue admin to the new React admin (Java store-API BFF and permission code integration) to reduce legacy dependency.</li>
+  <li>Traced call paths for two static tokens in legacy admin builds, replaced them with a server relay API and Secret Manager, and verified production cutover via Datadog traces.</li>
+  <li>Audited React Server Components and pnpm CVE exposure across internal repositories, aggregated 10.37M ELB logs (14 days) and 10.52M OpenSearch domestic order-API logs (0.113s avg) for a direct-from-ad ordering policy decision, and verified 11 scenarios with Playwright.</li>
 </ul></div>
-<div class="detail result"><h5>Outcome / status</h5><p>Expanded registered documents from 143 to 261, adjusted candidate counts, and checked for retrieval misses. Added connection recovery and document-read failure alerts, validating changes with real questions.</p></div>
+<div class="detail result"><h5>Outcome</h5><p>Removed static client token dependency and confirmed relay traffic in Datadog traces, alongside completing the admin migration, CVE audits, and data-backed policy evidence.</p></div>
 </section>
-<section class="project">
-<h4><span class="project-number" aria-hidden="true">05</span>Shared AI tools and release checks</h4>
-<p class="project-context">Turned personal review, release, and documentation-check tools into tools the team could share.</p>
-<div class="detail work"><ul>
-  <li>Distributed Claude Code skills as a team plugin, separating repository-specific commands and branches into configuration. Added CI checks for configuration and version errors and sensitive content.</li>
-  <li>Updated development guidelines in two repositories against the code. Improved deployment checks by cross-checking logs, tags, code, and documentation. Also directly fixed a potential duplicate-transaction path found while reviewing a teammate’s code.</li>
-</ul></div>
-<div class="detail result"><h5>Outcome / status</h5><p>Used the release skill for two regular releases and one hotfix, and added lint, type, and build checks to the ad admin’s release process.</p></div>
-</section>
-<section class="project">
-<h4><span class="project-number" aria-hidden="true">06</span>UI, API, and database work on a new ordering product</h4>
-<p class="project-context">Since November 2026, I have been developing an internal ordering-product prototype handed over to me and one other developer.</p>
-<div class="detail work"><ul>
-  <li>Implemented payment details and installment-term persistence across the React UI, Express API, and PostgreSQL migrations, and merged the changes into main.</li>
-  <li>Opened a PR carrying tablet/mobile order-source information through responses, webhooks, and kitchen tickets, with a migration for sales totals by order source.</li>
-</ul></div>
-<div class="detail result"><h5>Outcome / status</h5><p>The product remains under development. Validated E2E scenarios on older Chromium 81 and Firefox 79/104 browsers.</p></div>
-</section>
-<section class="project extra"><h4>Device validation and other work</h4><ul>
-  <li>Built on-device E2E tooling with ADB and GeckoView remote debugging. Reproduced and fixed a screen loop in stores without a logo and a cart-dialog bug, then merged the fixes into the release branch after device checks and regression tests.</li>
-  <li>Investigated why rejoining a message room after socket reconnection could take up to 30 minutes, documented the effect on order/payment updates, and shared server and client response options.</li>
-  <li>Confirmed with backend developers that discontinued themes had no active stores, then removed about 17,500 lines across 142 unused files. Also configured Sentry filters, per-project intake limits, and daily reports.</li>
-  <li>Built and deployed a beverage-recommendation pilot, then added store-specific product configuration in the admin. Checked that ordering could continue when the recommendation screen was delayed or failed.</li>
+<section class="project extra"><h4>Device testing and other work</h4><ul>
+  <li>Mapped compatibility across 60 Android bridge interfaces ahead of the GeckoView-to-ChromeView transition and verified 5.0.0 APK behavior on physical devices.</li>
+  <li>Built ADB/GeckoView on-device E2E tooling, reproduced and fixed two production tablet bugs, and merged them with regression tests.</li>
+  <li>Root-caused a socket room-rejoin delay (up to 30 minutes after reconnect) affecting order and payment updates and shared remediation options.</li>
+  <li>Removed ~17,500 lines of unused code across 142 files after backend verification, and set up Sentry filters, daily project quotas, and automated daily reports.</li>
+  <li>Built and deployed a pilot pre-checkout beverage recommendation popup and extended store-level configuration in the admin.</li>
 </ul></section>
 </article>
 <article class="experience" id="company-1">
-<header><h3>Riad Corporation · Ria</h3><p class="muted period">Mar 2024 - Sep 2025</p></header>
-<p class="job-role">Frontend / Product Engineer</p><p class="muted">Tech team · Sole frontend engineer</p>
-<p class="company-summary">Owned the frontend for Ria, a hotel quotation and booking service used by travel agencies, travelers, and hotel staff. Worked with product, design, and backend colleagues to expand into mobile booking and payment and improve the experience using behavioral metrics.</p>
-<section class="project">
-<h4><span class="project-number" aria-hidden="true">01</span>Guided input for Ria hotel quote requests</h4>
-<p class="project-context">Built screens where AI turns travelers’ chat input into quote requests and hotel staff respond with offers. Some users struggled to know what to enter in free-form chat.</p>
+<header><h3>Riad Corporation · Ria</h3><p class="muted period">2024.03 - 2025.09</p></header>
+<p class="job-role">Frontend / Product Engineer</p><p class="muted">Tech Team · Sole Frontend Engineer</p>
+<p class="company-summary">Sole frontend engineer across customer and hotel-partner web apps for Ria, expanding a B2B quoting MVP into mobile booking and payment with data-driven iteration.</p>
+<section class="project" id="case-request">
+<h4><span class="project-number" aria-hidden="true">01</span>Restructuring Ria hotel quote request input</h4>
+<p class="project-context">Built an AI-assisted chat interface that turns traveler requirements into structured hotel quote requests.</p>
 <div class="detail work"><ul>
-  <li>Used Fetch streams to display answers and request data incrementally, adding field validation, correction guidance, and retries for invalid or missing model output.</li>
-  <li>Worked with product, design, and backend colleagues on direct-quote and hotel-recommendation paths. Grouped 12 fields into hotel, traveler, and breakfast information, with per-field editing after generation.</li>
+  <li>Implemented progressive Fetch streaming for AI responses and request forms with per-field validation and retry flows.</li>
+  <li>Reorganized ~12 schedule options into Hotel, Guests, and Breakfast groups alongside direct-quote and hotel-recommendation paths, enabling per-field edits after generation.</li>
 </ul></div>
-<div class="detail result"><h5>Outcome / status</h5><p>Product event logs showed average request-completion time falling from <strong>over ten minutes to three minutes or less</strong>, measured through request submission.</p></div>
+<div class="detail result"><h5>Outcome</h5><p>Average request completion time dropped from <strong>over 10 minutes to 3 minutes or less</strong> in product event logs.</p></div>
 </section>
 <section class="project">
-<h4><span class="project-number" aria-hidden="true">02</span>Social login to simplify signup</h4>
-<p class="project-context">While investigating falling signup conversion, identified email-only registration as a likely obstacle for users accustomed to social login.</p>
+<h4><span class="project-number" aria-hidden="true">02</span>Social login implementation (Frontend to Go API)</h4>
+<p class="project-context">Addressed signup friction where email-only registration created drop-off.</p>
 <div class="detail work"><ul>
-  <li>Researched provider policies and APIs, defined signup rules, and implemented Google, Kakao, and Naver login across React screens, Go callback/account APIs, and database/Ent schemas.</li>
-  <li>Requested only required information unavailable from providers. Later preserved the pre-login route and quote information and added guidance for Google login in in-app browsers.</li>
+  <li>Implemented Google, Kakao, and Naver OAuth end-to-end from signup policy and React UI to Go callback/account APIs and DB/Ent schemas.</li>
+  <li>Collected only missing required fields after OAuth, preserved pre-login paths and quote drafts, and added in-app browser Google login guidance.</li>
 </ul></div>
-<div class="detail result"><h5>Outcome / status</h5><p>In a weekly measurement after launch, <strong>75.83%</strong> of new signups used social login. Marketing and business direction also changed, so I did not attribute overall signup growth solely to this feature.</p></div>
+<div class="detail result"><h5>Outcome</h5><p><strong>75.83%</strong> of new weekly signups used social login after launch (alongside concurrent marketing and product shifts).</p></div>
 </section>
 <section class="project">
-<h4><span class="project-number" aria-hidden="true">03</span>Mobile hotel search, booking, and payment</h4>
-<p class="project-context">Expanded the initial travel-agency product so individual travelers could also book and pay on mobile.</p>
+<h4><span class="project-number" aria-hidden="true">03</span>Mobile hotel search, booking, and payment launch</h4>
+<p class="project-context">Expanded the agency-focused MVP into a mobile web experience for individual travelers.</p>
 <div class="detail work"><ul>
-  <li>Built search, hotel details, quotes, payment, and booking management for widths from 375px. Linked Google Maps with listings and shared hotel information between desktop popups and mobile bottom sheets.</li>
-  <li>Integrated Stripe initially with the CTO and owned subsequent UI and SDK changes. Separated payment-method display policy from gateway selection, preserving input and consent through mobile redirects before payment verification and booking confirmation.</li>
+  <li>Built 375px+ mobile search, detail, quote, checkout, and reservation screens linking Google Maps with shared hotel-info components.</li>
+  <li>Integrated Stripe alongside the CTO in 3 days to unblock overseas payments, owned subsequent payment UI/SDK updates, and preserved form/consent state across mobile redirects.</li>
 </ul></div>
-<div class="detail result"><h5>Outcome / status</h5><p>Shipped mobile booking and payment, and sent GA4 and Meta Pixel events after quote-request and booking-creation APIs succeeded.</p></div>
+<div class="detail result"><h5>Outcome</h5><p>Launched mobile booking and payment with GA4 and Meta Pixel conversion events.</p></div>
 </section>
-<section class="project extra"><h4>Product metrics and development workflow</h4><ul>
-  <li>Queried behavioral metrics from the database and iterated daily with product and design. Weekly measurements around separate improvements showed quote views rising from 58.16% to 90.63% and guest quote-request conversion from 53.8% to 62.35%. Marketing and acquisition changes also affected these figures.</li>
-  <li>Found CI cache restoration slower than dependency installation, removed the cache, and reduced build time from four minutes to one.</li>
+<section class="project extra"><h4>Product metrics and CI improvements</h4><ul>
+  <li>Iterated daily with PM and designer against DB metrics; weekly quote confirmation rose 58.16% → 90.63% and non-member quote conversion rose 53.8% → 62.35% (reflecting concurrent marketing and traffic changes).</li>
+  <li>Removed slow CI cache restoration bottleneck, cutting build time from 4 minutes to 1 minute.</li>
 </ul></section>
 </article>
 <article class="experience compact" id="company-2">
-<header><h3>Lighthouse</h3><p class="muted period">Dec 2021 - Jan 2023 / Mar 2023 - Jan 2024 (rejoined)</p></header>
-<p class="job-role">Frontend Engineer</p><p class="muted">Engineering team</p>
-<p class="company-summary">Built and operated web services for care facilities and families. On FamilyCare, handled requirements, task allocation, estimates, and PR reviews.</p>
-
+<header><h3>Lighthouse</h3><p class="muted period">2021.12 - 2024.01</p></header>
+<p class="job-role">Frontend Engineer</p><p class="muted">Engineering Team</p>
+<p class="company-summary">Built and operated web apps for care centers and families; led frontend planning, task allocation, estimation, and PR reviews on FamilyCare.</p>
 <section class="project extra"><h4>Key work</h4><ul>
-  <li>On FamilyCare, developed with KidsNote, separated business logic from UI and implemented role-based menus, canvas e-signatures, and an external CMS integration. Consolidated repeated CI installation steps, reducing runtime from seven minutes to five.</li>
-  <li>Moved Dailybook’s API data handling from Redux Saga to React Query hooks for requests, caching, and updates. Removed unused libraries, reducing its bundle from 1.78MB to 1.47MB.</li>
-  <li>Independently built and launched Jangji-Helpcall, a burial-site matching service using Naver Maps. Migrated TodayCare to an SPA and introduced TypeScript and Sentry.</li>
-  <li>Returned to Hanghae99 as a mentor after graduating, coaching React students alongside my full-time role (Nov-Dec 2022).</li>
+  <li>Led FamilyCare frontend (with KidsNote): separated business logic and UI, built role-based menu permissions, Canvas e-signature, and external CMS integration; cut CI time from 7 to 5 minutes.</li>
+  <li>Migrated Dailybook server state from Redux Saga to React Query and removed unused libraries, reducing bundle size from 1.78MB to 1.47MB.</li>
+  <li>Solo-built and launched Jangji-Helpcall (Naver Maps); migrated TodayCare from MPA to SPA and introduced TypeScript and Sentry.</li>
+  <li>Returned as a React mentor at Hanghae99 bootcamp alongside full-time work (Nov–Dec 2022).</li>
 </ul></section>
 </article></section>
 <section id="skills"><h2>Skills</h2><dl>
 <div><dt>Frontend</dt><dd>React · TypeScript · Vue 3 · TanStack Query · React Hook Form · React Native / Expo</dd></div>
-<div><dt>APIs and databases</dt><dd>Feature development with Go/Ent and Express/PostgreSQL · OAuth · postMessage · Fetch streams</dd></div>
-<div><dt>Quality and operations</dt><dd>Vitest · Playwright · MSW · ADB · GeckoView · OpenSearch · Sentry · GitHub Actions</dd></div>
-<div><dt>AI tooling</dt><dd>Claude Code skills/plugins · MCP · BM25 retrieval · Python bot development and operation with AI coding tools</dd></div>
+<div><dt>API &amp; Integration</dt><dd>Go / Ent feature development · OAuth · postMessage · Fetch streaming</dd></div>
+<div><dt>Quality &amp; Ops</dt><dd>Vitest · Playwright · MSW · ADB · GeckoView · OpenSearch · Sentry · Datadog · GitHub Actions</dd></div>
+<div><dt>AI Tooling</dt><dd>Claude Code skills &amp; plugins · MCP · BM25 search · Python Slack bot (built with AI coding tools)</dd></div>
 </dl></section>
 <section id="side-projects"><h2>Side Projects</h2>
-<article class="project"><h3>Ssak · Habit Tracker</h3><p>Built and continue to update a habit-tracking app for iOS and Android, including local storage, notifications, widgets, and backup/restore. I also promote it on Instagram.</p><p class="links"><a href="https://apps.apple.com/app/id6762334017">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.qlemql.minimalhabittracker">Google Play</a> <a href="https://github.com/qlemql/minimal-habit-tracker">GitHub</a></p></article>
-<article class="project"><h3>Fox Walk</h3><p>Launched an iOS and Android walking app where a fox grows as the user walks. Connected step counts, weather, and widgets, then fixed repeated popups and notification/storage failures after launch.</p><p class="links"><a href="https://apps.apple.com/app/id6822642908">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.foxwalk.app">Google Play</a></p></article>
+<article class="project"><h3>Ssak · Habit Tracker</h3><p>Shipped and actively maintaining an iOS and Android habit tracker with local storage, notifications, widgets, and backup/restore.</p><p class="links"><a href="https://apps.apple.com/app/id6762334017">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.qlemql.minimalhabittracker">Google Play</a> <a href="https://github.com/qlemql/minimal-habit-tracker">GitHub</a></p></article>
+<article class="project"><h3>Fox Walk</h3><p>Shipped an iOS and Android walking app where a fox grows with daily steps, connecting pedometer, weather, and widgets.</p><p class="links"><a href="https://apps.apple.com/app/id6822642908">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.foxwalk.app">Google Play</a></p></article>
 </section>
 <section id="education"><h2>Education</h2>
-<div class="education"><h3>Catholic Kwandong University</h3><p class="muted">BA in Chinese Studies · Mar 2013 - Aug 2019</p></div>
-<div class="education"><h3>Hanghae99 Bootcamp</h3><p class="muted">Sparta Coding Club · Jun-Sep 2021</p></div>
+<div class="education"><h3>Catholic Kwandong University</h3><p class="muted">B.A. in Chinese Studies · 2013.03 - 2019.08</p></div>
+<div class="education"><h3>Hanghae99 Bootcamp</h3><p class="muted">Sparta Coding Club · 2021.06 - 2021.09</p></div>
 </section></main></body></html>

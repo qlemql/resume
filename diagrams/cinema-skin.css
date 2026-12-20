@@ -1,0 +1,84 @@
+/* Cinema palettes for Archify's viewer. Values follow cinema.css. */
+@font-face {
+  font-family:PortfolioSans; font-weight:100 900; font-display:swap;
+  src:url(../media/pretendard-variable.woff2) format("woff2");
+}
+
+html[data-cinema][data-preset] body,
+html[data-cinema][data-preset] :is(button,input,select,h1,h2,h3,p,span,strong,small,li,figcaption),
+html[data-cinema][data-preset] svg text {
+  font-family:PortfolioSans,"Apple SD Gothic Neo",system-ui,sans-serif !important;
+  letter-spacing:normal !important;
+}
+
+html[data-cinema=blue][data-preset][data-theme] {
+  color-scheme:dark;
+  --bg:#141a29;
+  --grid:#1d2536; --canvas-dot:rgba(172,198,238,.08);
+  --panel:#182033; --surface:#202a3c; --mask:#182033; --menu-bg:#202a3c;
+  --panel-border:#354157; --border:#354157;
+  --lane-fill:rgba(32,42,60,.42); --lane-stroke:#3b4964;
+  --text:#f1f1f5; --ink:#f1f1f5;
+  --text-muted:#b3bed0; --muted:#b3bed0;
+  --text-dim:#7d8aa3; --text-faint:#98a4ba;
+  --accent:#acc6ee; --reader-accent:#acc6ee;
+  --frontend-fill:rgba(172,198,238,.11); --frontend-stroke:#acc6ee;
+  --backend-fill:rgba(196,182,240,.11); --backend-stroke:#c4b6f0;
+  --database-fill:rgba(143,206,222,.1); --database-stroke:#8fcede;
+  --cloud-fill:rgba(255,225,168,.1); --cloud-stroke:#ffe1a8;
+  --external-fill:rgba(154,166,188,.12); --external-stroke:#9aa6bc;
+  --messagebus-fill:rgba(240,184,154,.1); --messagebus-stroke:#f0b89a;
+  --security-fill:rgba(242,154,168,.1); --security-stroke:#f29aa8;
+  --arrow:#7f8ca6; --arrow-emphasis:#acc6ee; --arrow-dashed:#8fcede; --edge-label:#b3bed0;
+  --toolbar-bg:rgba(32,42,60,.94); --toolbar-border:#354157; --toolbar-text:#d3dbe9; --toolbar-hover:#2a3549; --toolbar-menu-bg:#202a3c;
+}
+
+html[data-cinema=green][data-preset][data-theme] {
+  color-scheme:dark;
+  --bg:#10191c;
+  --grid:#18262a; --canvas-dot:rgba(180,222,203,.08);
+  --panel:#142123; --surface:#1a292a; --mask:#142123; --menu-bg:#1a292a;
+  --panel-border:#364646; --border:#364646;
+  --lane-fill:rgba(26,41,42,.45); --lane-stroke:#3d5050;
+  --text:#f3f1e7; --ink:#f3f1e7;
+  --text-muted:#b1c1bd; --muted:#b1c1bd;
+  --text-dim:#7b8d89; --text-faint:#96a7a3;
+  --accent:#b4decb; --reader-accent:#b4decb;
+  --frontend-fill:rgba(180,222,203,.11); --frontend-stroke:#b4decb;
+  --backend-fill:rgba(203,214,160,.1); --backend-stroke:#cbd6a0;
+  --database-fill:rgba(150,205,214,.1); --database-stroke:#96cdd6;
+  --cloud-fill:rgba(242,211,167,.1); --cloud-stroke:#f2d3a7;
+  --external-fill:rgba(160,176,172,.12); --external-stroke:#a0b0ac;
+  --messagebus-fill:rgba(232,180,150,.1); --messagebus-stroke:#e8b496;
+  --security-fill:rgba(236,160,160,.1); --security-stroke:#eca0a0;
+  --arrow:#80938f; --arrow-emphasis:#b4decb; --arrow-dashed:#96cdd6; --edge-label:#b1c1bd;
+  --toolbar-bg:rgba(26,41,42,.94); --toolbar-border:#364646; --toolbar-text:#d2dfd9; --toolbar-hover:#223435; --toolbar-menu-bg:#1a292a;
+}
+
+html[data-cinema=paper][data-preset][data-theme] {
+  color-scheme:light;
+  --bg:#f7f4ed;
+  --grid:#ebe7dc; --canvas-dot:rgba(56,96,81,.08);
+  --panel:#fbf9f4; --surface:#eeeae0; --mask:#fbf9f4; --menu-bg:#fbf9f4;
+  --panel-border:#d2d0c6; --border:#d2d0c6;
+  --lane-fill:rgba(238,234,224,.55); --lane-stroke:#c9c6ba;
+  --text:#272923; --ink:#272923;
+  --text-muted:#5c6158; --muted:#5c6158;
+  --text-dim:#8a8e84; --text-faint:#666b62;
+  --accent:#386051; --reader-accent:#386051;
+  --frontend-fill:rgba(56,96,81,.07); --frontend-stroke:#386051;
+  --backend-fill:rgba(84,82,140,.07); --backend-stroke:#54528c;
+  --database-fill:rgba(40,100,120,.07); --database-stroke:#286478;
+  --cloud-fill:rgba(110,70,29,.07); --cloud-stroke:#6e461d;
+  --external-fill:rgba(92,97,88,.07); --external-stroke:#5c6158;
+  --messagebus-fill:rgba(150,80,40,.07); --messagebus-stroke:#965028;
+  --security-fill:rgba(160,50,70,.07); --security-stroke:#a03246;
+  --arrow:#80857a; --arrow-emphasis:#386051; --arrow-dashed:#286478; --edge-label:#5c6158;
+  --toolbar-bg:rgba(251,249,244,.95); --toolbar-border:#d2d0c6; --toolbar-text:#41463e; --toolbar-hover:#eeeae0; --toolbar-menu-bg:#fbf9f4;
+}
+
+/* The cinema page owns the palette; style, motion, presentation and export controls are left out. */
+html[data-cinema] .toolbar,html[data-cinema] .header-row::after {display:none !important}
+/* Guide entries for the blocked E, T and S shortcuts come first in the list. */
+html[data-cinema] .diagram-guide-shortcuts > span:nth-child(-n+3),html[data-cinema] .diagram-guide-credit,
+html[data-cinema] .diagram-guide-action:is([data-guide-action=present],[data-guide-action=export],[data-guide-action=theme]) {display:none !important}

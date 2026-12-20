@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "업무 이력 검색 봇의 답변 흐름",
+    "locale": "ko",
+    "output": "diagrams/build/case-bot.html",
+    "visual_preset": "blueprint",
+    "feedback_links": false,
+    "quality_profile": "showcase",
+    "legend": { "mode": "hidden" }
+  },
+  "lanes": [
+    { "id": "slack", "label": "Slack" },
+    { "id": "bot", "label": "봇 · Python" },
+    { "id": "search", "label": "문서 검색" }
+  ],
+  "mainPath": ["question", "topic", "bm25", "select", "answer"],
+  "nodes": [
+    { "id": "question", "lane": "slack", "col": 0, "type": "external", "label": "팀원 질문", "sublabel": "FE팀 5명" },
+    { "id": "topic", "lane": "bot", "col": 1, "type": "backend", "label": "주제별 검색 범위", "sublabel": "선결제 → 주문·매장 관리·결제", "tag": "규칙 보완" },
+    { "id": "docs", "lane": "search", "col": 1, "type": "database", "label": "등록 문서", "sublabel": "Confluence · Jira · Git", "tag": "143 → 261개" },
+    { "id": "bm25", "lane": "search", "col": 2, "type": "backend", "label": "BM25 후보 검색", "sublabel": "후보 수 조정" },
+    { "id": "select", "lane": "bot", "col": 3, "type": "cloud", "label": "LLM 근거 문서 선택", "sublabel": "관련 문서만 남김" },
+    { "id": "answer", "lane": "slack", "col": 4, "type": "frontend", "label": "근거와 함께 답변", "sublabel": "스레드 응답" }
+  ],
+  "edges": [
+    { "id": "ask", "from": "question", "to": "topic", "label": "질문", "variant": "emphasis" },
+    { "id": "narrow", "from": "topic", "to": "bm25", "label": "주제 문서로 좁힘", "variant": "emphasis" },
+    { "id": "index", "from": "docs", "to": "bm25", "variant": "dashed" },
+    { "id": "candidates", "from": "bm25", "to": "select", "label": "후보 문서", "variant": "emphasis" },
+    { "id": "reply", "from": "select", "to": "answer", "label": "근거 답변", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "피드백으로 찾은 문제", "items": [
+      "다른 제품의 배포 이력이 답변에 섞임",
+      "선결제 질문에 필요한 시스템 문서가 함께 검색되지 않음"
+    ] },
+    { "dot": "emerald", "title": "운영", "items": [
+      "연결 복구와 문서 읽기 실패 알림 추가",
+      "실제 질문으로 개선 결과 검증"
+    ] }
+  ]
+}

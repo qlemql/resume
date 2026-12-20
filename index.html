@@ -1,20 +1,163 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>김태현 · Frontend Engineer</title><meta name="description" content="React·TypeScript를 중심으로 예약·결제 서비스와 매장용 웹뷰를 개발해 왔습니다. 여러 서비스가 연결된 환경에서 코드와 운영 로그로 오류의 원인을 찾고, 관련 팀과 해결 방법을 정해 개선합니다. 티오더에서는 주문 태블릿과 광고 모듈의 연동, 팀 AI 도구와 업무 이력 검색 봇을 개발했습니다. 기능에 필요한 API와 DB까지 구현하며 담당 범위를 넓히고 있습니다.">
-<link rel="stylesheet" href="/styles.css">
+<title>김태현 · Software Engineer</title><meta name="description" content="React·TypeScript를 중심으로 예약·결제 서비스와 매장용 웹뷰를 개발해 왔습니다. 여러 서비스가 연결된 환경에서 코드와 운영 로그로 오류의 원인을 찾고, 관련 팀과 해결 방법을 정해 개선합니다. 티오더에서는 주문 태블릿과 광고 모듈의 연동, 구 어드민 React(BFF) 이관, 인증 구조 개선, 팀 AI 도구와 업무 이력 검색 봇을 담당했습니다.">
+<style>@font-face { font-family: Pretendard; font-style: normal; font-weight: 400; font-display: swap; src: url('https://resume-swart-phi-32.vercel.app/assets/Pretendard-Regular.woff2') format('woff2'); }
+@font-face { font-family: Pretendard; font-style: normal; font-weight: 700; font-display: swap; src: url('https://resume-swart-phi-32.vercel.app/assets/Pretendard-Bold.woff2') format('woff2'); }
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: Pretendard, "Malgun Gothic", sans-serif; color: #222222; background: #eef1f4; --accent: #294b6b; --muted: #59636e; --line: #d1d5db; }
+body { margin: 0; font-size: 16px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+nav { max-width: 1040px; margin: 24px auto; display: flex; justify-content: flex-end; align-items: center; gap: 24px; padding: 0 8px; font-size: 14px; }
+nav a:last-child { background: var(--accent); color: white; padding: 9px 18px; border-radius: 5px; text-decoration: none; font-weight: 700; }
+main { max-width: 1040px; margin: 0 auto 64px; padding: 58px 64px; background: white; border-top: 6px solid var(--accent); box-shadow: 0 8px 40px #233b5010; }
+h1,h2,h3,h4,h5,p { margin: 0; }
+h1 { font-size: 50px; line-height: 1.15; letter-spacing: -.04em; }
+h2 { font-size: 13px; letter-spacing: .07em; color: var(--accent); text-transform: uppercase; border-top: 3px solid var(--accent); padding-top: 12px; line-height: 1.5; }
+h3 { font-size: 27px; line-height: 1.35; letter-spacing: -.025em; }
+h4 { display: flex; align-items: baseline; gap: 12px; font-size: 19px; line-height: 1.5; color: var(--accent); margin-bottom: 12px; letter-spacing: -.015em; }
+h5 { font-size: 11px; letter-spacing: .03em; color: var(--accent); margin-bottom: 4px; }
+p + p { margin-top: 8px; }
+ul { padding-left: 19px; margin: 12px 0; } li + li { margin-top: 9px; } li::marker { color: #8094a8; }
+main > section { display: grid; grid-template-columns: 112px minmax(0,1fr); column-gap: 32px; margin-top: 48px; }
+main > section > h2 { grid-column: 1; grid-row: 1 / span 50; align-self: start; }
+main > section > :not(h2) { grid-column: 2; min-width: 0; }
+.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+.role { font-size: 20px; color: var(--accent); margin-top: 12px; }
+.contact { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; }
+.contact a { color: var(--muted); }
+#summary { margin-top: 32px; }
+#summary > p { font-size: 17px; line-height: 1.85; }
+.muted { color: var(--muted); font-size: 13px; }
+.experience + .experience { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 44px; }
+.experience > header { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+.period { flex-shrink: 0; max-width: 46%; text-align: right; line-height: 1.6; }
+.job-role { font-size: 14px; font-weight: 700; margin-top: 7px; }
+.experience > .muted { margin-top: 2px; }
+.company-summary { margin-top: 16px; padding-left: 16px; border-left: 2px solid #cbd7e2; }
+.project { margin-top: 30px; }
+.project-number { font-size: 12px; font-weight: 400; color: #6a7d90; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.project-context { color: var(--muted); font-size: 15px; line-height: 1.75; }
+.detail { margin-top: 12px; }
+.result { padding: 12px 16px; background: #f1f5f8; border-left: 3px solid #8aa2b8; font-size: 14px; line-height: 1.7; }
+.result strong { color: var(--accent); }
+.extra { border-top: 1px dashed var(--line); padding-top: 20px; }
+.extra h4 { font-size: 16px; }
+.education + .education { margin-top: 20px; }
+.education h3 { font-size: 18px; }
+dl { margin: 0; }
+dl > div { display: grid; grid-template-columns: 125px minmax(0,1fr); gap: 20px; padding: 12px 0; border-bottom: 1px solid #e5e9ed; }
+dl > div:first-child { padding-top: 0; } dt { font-size: 14px; font-weight: 700; } dd { margin: 0; font-size: 14px; }
+#side-projects > .project { margin-top: 0; padding: 22px 24px; border: 1px solid #dce3ea; border-radius: 6px; }
+#side-projects > .project + .project { margin-top: 16px; }
+#side-projects h3 { font-size: 21px; margin-bottom: 10px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; margin-top: 14px; }
+@media (max-width: 800px) {
+  main { padding: 38px 28px; } nav { padding: 0 20px; }
+  main > section { grid-template-columns: 80px minmax(0,1fr); column-gap: 22px; }
+  .intro { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .contact { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 6px 20px; }
+  .experience > header { display: block; } .period { max-width: none; text-align: left; margin-top: 6px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 15px; } main { padding: 30px 22px; margin-bottom: 0; } nav { margin: 16px 0; }
+  h1 { font-size: 42px; } h3 { font-size: 25px; } h4 { font-size: 18px; }
+  main > section { display: block; margin-top: 38px; }
+  h2 { display: inline-block; min-width: 64px; margin-bottom: 24px; padding-top: 9px; }
+  #summary > p { font-size: 16px; }
+  .company-summary { padding-left: 12px; }
+  dl > div { grid-template-columns: 1fr; gap: 4px; }
+  #side-projects > .project { padding: 18px; }
+}
+@media print {
+  @page { size: A4; margin: 14mm 16mm 15mm; }
+  :root { background: white; }
+  body { background: white; font-size: 10.5pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  nav { display: none; } main { padding: 0; border: 0; margin: 0; max-width: none; box-shadow: none; }
+  .intro { padding: 4mm 0; border-top: 1.2mm solid var(--accent); gap: 5mm; }
+  h1 { font-size: 30pt; } .role { font-size: 12pt; margin-top: 2mm; }
+  .contact { font-size: 9pt; } .contact a { text-decoration: none; }
+  main > section { display: block; margin-top: 5mm; }
+  h2 { display: block; border-top: 0; border-bottom: 1px solid var(--line); padding: 0 0 1.5mm; margin-bottom: 3mm; font-size: 10pt; letter-spacing: .07em; }
+  #summary { margin-top: 4mm; } #summary > p { font-size: 10.5pt; line-height: 1.5; }
+  h3 { font-size: 16pt; } h4 { font-size: 12pt; gap: 2.5mm; margin-bottom: 2mm; } h5 { font-size: 8pt; margin-bottom: .8mm; }
+  .project-number { font-size: 8pt; }
+  .muted,.links { font-size: 9pt; } .job-role { font-size: 9pt; margin-top: 1mm; }
+  .experience > .muted { margin-top: .5mm; }
+  .company-summary { margin-top: 2mm; padding-left: 3mm; }
+  p + p { margin-top: 1.5mm; }
+  .experience + .experience { margin-top: 6mm; padding-top: 4mm; }
+  .project { margin-top: 5mm; break-inside: avoid; } .detail { margin-top: 2mm; }
+  .project-context { font-size: 10pt; line-height: 1.5; }
+  .result { font-size: 10pt; line-height: 1.5; padding: 2mm 3mm; border-left-width: .6mm; }
+  ul { margin: 2mm 0; padding-left: 5mm; } li + li { margin-top: 1.5mm; }
+  .extra { padding-top: 3mm; } .extra h4 { font-size: 11pt; }
+  h2,h3,h4,h5,.experience > header,.job-role,.experience > .muted,.company-summary { break-after: avoid; }
+  p,li { orphans: 3; widows: 3; } .education,#skills,.experience.compact { break-inside: avoid; }
+  #skills { break-before: page; }
+  dl { display: table; width: 100%; border-collapse: collapse; }
+  dl > div { display: table-row; border: 0; }
+  dt,dd { display: table-cell; vertical-align: top; padding: 1mm 0; font-size: 9.5pt; }
+  dt { width: 33mm; padding-right: 3mm; }
+  #side-projects > .project { padding: 0; border: 0; margin-top: 3mm; }
+  #side-projects > .project + .project { margin-top: 4mm; }
+  #side-projects h3 { font-size: 12pt; margin-bottom: 1mm; }
+  .links { margin-top: 1.5mm; gap: 2mm 5mm; }
+  .education h3 { font-size: 11pt; } .education + .education { margin-top: 3mm; }
+}
+
+@media screen{
+:root{--accent:#185343;--line:#ccd9ce;background:#f5f6ef;color:#172f28}body{font-family:Pretendard,-apple-system,sans-serif}main{max-width:1152px;padding:0 42px 72px;background:transparent;border:0;box-shadow:none}nav{margin:0 auto;max-width:1152px;padding:16px 42px;border-bottom:1px solid var(--line)}nav a:first-child{margin-right:auto;font-weight:700;text-decoration:none}.intro{align-items:center;padding:46px 0 32px}.identity h1{font-size:clamp(42px,6vw,80px);letter-spacing:-.075em}.role{font-size:19px;margin-top:5px}.contact a{font-size:14px}
+main>#featured{display:block;margin-top:30px}#featured h2{border:0;letter-spacing:-.04em;text-transform:none;font-size:25px;padding:0;margin:0 0 16px;color:#173c30}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.case{color:inherit;text-decoration:none;border:1px solid #cfdbce;border-radius:14px;background:#fffefa;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s}.case:hover{transform:translateY(-3px);text-decoration:none}.case:focus-visible{outline:3px solid #2c7656}.viz{height:125px;padding:21px 22px;display:flex;flex-direction:column;justify-content:center;gap:7px}.mint{background:#dfeadd;color:#22513e}.blue{background:#dfeaf1;color:#214763}.sand{background:#f1e5cf;color:#614b27}.viz small{font-size:12px;font-weight:700}.meter{display:flex;align-items:center;gap:9px;font:700 12px Pretendard,sans-serif}.meter i{height:9px;background:#548568;border-radius:3px}.meter:last-child i{background:#204d38}.chain{display:flex;align-items:center;gap:6px;font-size:13px}.chain b{background:#f8fcff;border:1px solid #b7cbd4;padding:5px 8px;border-radius:5px}.metric{font-size:clamp(21px,2vw,29px);letter-spacing:-.05em;font-weight:700}.bodycase{padding:18px 20px 20px}.bodycase h3{font-size:19px;line-height:1.4}.bodycase p{font-size:14px;color:#42594e;line-height:1.6;margin-top:8px}.goto{display:block;margin-top:auto;padding:0 20px 15px;color:var(--accent);font-size:13px;font-weight:700}#summary{margin-top:42px}main>section:not(#featured){border-top:1px solid var(--line);padding-top:26px}main>section>h2{border:0;padding:0}.project:target{scroll-margin-top:24px;background:#edf4e9;outline:10px solid #edf4e9}.result{background:#eaf1e8;border-color:#71957f}
+@media(max-width:800px){main{padding:0 20px 52px}nav{padding:12px 20px}.intro{align-items:flex-start}.cards{grid-template-columns:1fr}.case{display:grid;grid-template-columns:minmax(145px,34%) 1fr}.viz{grid-row:span 2;height:100%;padding:14px}.goto{padding-left:20px}.bodycase{padding:12px 16px}.chain{flex-wrap:wrap}.contact{gap:12px}}
+@media(max-width:520px){.case{display:flex}.viz{height:auto;min-height:85px;padding:15px 18px}.intro{padding:30px 0 24px}.cards{gap:12px}.metric{font-size:26px}nav{gap:14px}}
+@media(prefers-reduced-motion:reduce){.case{transition:none}}
+}
+@media print{#featured{display:none!important}}
+.career-line { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* The cinema layout (cinema.js) prints as the plain resume without swapping the document. */
+@media print {
+  .skip-link,.film-bar,.film-index,.film-diagram,.film-works,.film-works-toggle,.read-projects,.case-evidence { display: none !important; }
+  .film-title { padding: 4mm 0; border-top: 1.2mm solid var(--accent); }
+  .film-title .career-line { margin-top: 1mm; font-size: 9pt; }
+  .film-bio { margin-top: 3mm; font-size: 10.5pt; line-height: 1.5; }
+  .film-title-links .contact { display: flex; flex-direction: row; gap: 5mm; margin-top: 2mm; }
+  .film-content > section { display: block; margin-top: 5mm; }
+  .company-reading > .muted { margin-top: .5mm; }
+}
+</style>
 <link rel="canonical" href="https://resume-swart-phi-32.vercel.app/">
 <link rel="alternate" hreflang="ko" href="https://resume-swart-phi-32.vercel.app/">
 <link rel="alternate" hreflang="en" href="https://resume-swart-phi-32.vercel.app/en.html">
-</head><body>
-<nav aria-label="이력서 메뉴"><a href="/en.html" lang="en">English</a><a href="/resume.pdf">PDF 다운로드</a></nav>
-<main><header class="intro"><div class="identity"><h1>김태현</h1><p class="role">Frontend Engineer</p></div><p class="contact"><a href="mailto:taehyun_fe@naver.com">taehyun_fe@naver.com</a><a href="https://github.com/qlemql">github.com/qlemql</a></p></header>
-<section id="summary"><h2>소개</h2><p>React·TypeScript를 중심으로 예약·결제 서비스와 매장용 웹뷰를 개발해 왔습니다. 여러 서비스가 연결된 환경에서 코드와 운영 로그로 오류의 원인을 찾고, 관련 팀과 해결 방법을 정해 개선합니다. 티오더에서는 주문 태블릿과 광고 모듈의 연동, 팀 AI 도구와 업무 이력 검색 봇을 개발했습니다. 기능에 필요한 API와 DB까지 구현하며 담당 범위를 넓히고 있습니다.</p></section>
+<link rel="stylesheet" href="cinema.css" media="screen"><script defer src="cinema.js"></script></head><body><a class="skip-link" href="#featured">본문으로 건너뛰기</a>
+<nav aria-label="이력서 메뉴"><a href="#experience">경력</a><a href="en.html" lang="en">English</a><a href="resume.pdf">PDF 다운로드</a></nav>
+<main><header class="intro"><div class="identity"><h1>김태현</h1><p class="role">Software Engineer</p><p class="career-line">2021.12부터 프론트엔드 개발 · 라이트하우스 · Riad · 티오더</p></div><p class="contact"><a href="mailto:taehyun_fe@naver.com">taehyun_fe@naver.com</a><a href="https://github.com/qlemql">github.com/qlemql</a></p></header>
+<section id="featured"><h2>대표 프로젝트</h2><div class="cards"><a class="case" href="#case-loop"><figure class="case-evidence evidence-trace">
+  <figcaption>주문 조회 반복 흐름 <small>로그·코드 분석 내용 재구성</small></figcaption>
+  <div class="trace-inspector">
+    <div class="trace-heading"><strong>주문 조회</strong><span>관측 간격 약 41초</span></div>
+    <ol class="trace-events">
+      <li><span class="trace-source">주문 앱</span><span>유휴 타이머 대기</span><b>30초</b></li>
+      <li><span class="trace-source">광고 모듈</span><span>기본 이미지 재생</span><b>10초</b></li>
+      <li><span class="trace-source">주문 앱</span><span>광고 종료 후 다시 조회</span></li>
+    </ol>
+  </div>
+</figure><div class="bodycase"><h3>41초마다 반복된 주문 조회</h3><p>주문 앱의 타이머와 광고 종료가 서로를 실행시키는 원인을 찾아 광고팀에 정책 변경을 제안했습니다.</p><p class="case-result">두 매장 일요일 조회 합계 40,148건 → 3,724건</p></div><span class="goto">사례 읽기 ↘</span></a><a class="case" href="#case-ack"><div class="bodycase"><h3>준비되기 전에 메뉴판을 덮던 광고</h3><p>광고 모듈의 준비 완료 신호(ACK)를 받은 뒤에만 광고를 보이도록 주문 앱 측을 구현하고, 응답 시간 초과와 늦게 도착한 ACK를 처리했습니다.</p><p class="case-result">운영 배포 · 상태 처리 회귀 테스트 추가</p></div><span class="goto">사례 읽기 ↘</span></a><a class="case" href="#case-request"><figure class="case-evidence evidence-form">
+  <figcaption>기존 화면과 개편한 일정 옵션 <small>재구성</small></figcaption>
+  <div class="form-comparison">
+    <div class="form-state"><strong>기존 화면</strong><div class="base-ria-layout"><span>프롬프트</span><span>오른쪽 일정 옵션 약 12개</span></div></div>
+    <div class="form-state"><strong>개편한 일정 옵션</strong><dl><div><dt>호텔</dt><dd>숙박 조건 선택</dd></div><div><dt>여행객</dt><dd>인원 선택</dd></div><div><dt>조식</dt><dd>포함 여부 선택</dd></div></dl></div>
+  </div>
+</figure><div class="bodycase"><h3>호텔 견적 요청서의 입력 흐름</h3><p>여행 일정 옵션을 호텔·여행객·조식 세 묶음으로 정리하고, 작성 후에도 항목별로 수정할 수 있게 했습니다.</p><p class="case-result">요청서 평균 작성 시간 10분 초과 → 3분 이하</p></div><span class="goto">사례 읽기 ↘</span></a></div></section>
+<section id="summary"><h2>소개</h2><p>React·TypeScript를 중심으로 예약·결제 서비스와 매장용 웹뷰를 개발해 왔습니다. 여러 서비스가 연결된 환경에서 코드와 운영 로그로 오류의 원인을 찾고, 관련 팀과 해결 방법을 정해 개선합니다. 티오더에서는 주문 태블릿과 광고 모듈의 연동, 구 어드민 React(BFF) 이관, 인증 구조 개선, 팀 AI 도구와 업무 이력 검색 봇을 담당했습니다.</p></section>
 <section id="experience"><h2>경력</h2><article class="experience" id="company-0">
 <header><h3>티오더</h3><p class="muted period">2026.03 - 재직 중</p></header>
 <p class="job-role">Frontend Engineer</p><p class="muted">광고플랫폼팀 → 프론트엔드 챕터</p>
-<p class="company-summary">음식점 주문 태블릿 서비스에서 광고 어드민을 운영하고, 사장님용 React 웹뷰와 Vue 주문 앱·React 광고 모듈의 연동을 개발했습니다. 운영 문제 개선과 팀 개발 도구를 맡았으며, 2026년 11월부터 사내 신규 주문 서비스 개발에도 참여하고 있습니다.</p>
-<section class="project">
+<p class="company-summary">음식점 주문 태블릿 서비스에서 광고 어드민을 운영하고, 사장님용 React 웹뷰와 Vue 주문 앱·React 광고 모듈의 연동을 개발했습니다. 프론트엔드 챕터로 옮긴 뒤에는 구 어드민의 React(BFF) 이관, 인증 구조 개선, 대규모 로그 기반 정책 검증, 태블릿 실기기 검증과 팀 개발 도구를 담당했습니다.</p>
+<section class="project" id="case-ack">
 <h4><span class="project-number" aria-hidden="true">01</span>주문·광고 모듈의 통신 오류와 노출 조건 개선</h4>
 <p class="project-context">Vue 주문 앱 안의 React 광고 모듈이 준비되기 전에 메뉴판을 덮어 터치를 막고, 광고 간 상태 처리 오류로 다음 송출이 누락되는 문제가 있었습니다.</p>
 <div class="detail work"><ul>
@@ -32,21 +175,21 @@
 </ul></div>
 <div class="detail result"><h5>결과·진행 상태</h5><p>매장 검색·보고서 신청을 출시하고, 캠페인 링크로 들어온 사장님이 참여할 매장을 선택하도록 확장했습니다.</p></div>
 </section>
-<section class="project">
+<section class="project" id="case-loop">
 <h4><span class="project-number" aria-hidden="true">03</span>주문 조회 급증의 원인 분석과 운영 정책 개선 제안</h4>
 <p class="project-context">매장 태블릿에서 주문 조회 요청이 반복적으로 급증하는 문제를 조사했습니다.</p>
 <div class="detail work"><ul>
   <li>AI로 OpenSearch 로그를 분석해 약 41초의 반복 간격을 찾고 주문 앱·광고 모듈의 코드와 매장 설정을 대조했습니다. 30초 유휴 타이머와 10초 기본 이미지 재생이 반복되는 구조를 확인했습니다.</li>
-  <li>광고팀과 운영 정책을 검토하고 기본 이미지 대신 기존 뉴스 콘텐츠를 계속 재생하는 방안을 제안했습니다. 광고팀이 두 매장에 적용한 뒤 같은 요일의 로그를 비교했습니다.</li>
+  <li>광고팀과 운영 정책을 검토하고 기본 이미지 대신 기존 뉴스 콘텐츠를 계속 재생하는 방안을 제안했습니다. 광고팀이 두 매장에 적용한 뒤, 적용 전후 일요일 하루씩의 로그를 비교했습니다.</li>
 </ul></div>
-<div class="detail result"><h5>결과·진행 상태</h5><p>두 매장의 같은 일요일 조회 합계가 40,148건에서 3,724건으로 <strong>90.7%</strong> 줄었습니다.</p></div>
+<div class="detail result"><h5>결과·진행 상태</h5><p>적용 전후 일요일 하루씩, 두 매장의 주문 조회 합계가 40,148건에서 3,724건으로 <strong>90.7%</strong> 줄었고, 같은 기간 주문 전송 건수는 유지되거나 증가했습니다.</p></div>
 </section>
-<section class="project">
+<section class="project" id="case-bot">
 <h4><span class="project-number" aria-hidden="true">04</span>업무 이력을 검색해 답하는 Slack 봇 개발·운영</h4>
 <p class="project-context">Confluence·Jira·Git에 흩어진 업무 문서를 찾아 답하는 Python Slack 봇을 혼자 기획·개발·운영했습니다. 사용자는 프론트엔드팀 5명입니다.</p>
 <div class="detail work"><ul>
   <li>AI 코딩 도구를 활용해 구현하고, 주제별 문서 후보를 BM25로 좁힌 뒤 LLM이 관련 문서를 골라 근거를 바탕으로 답하는 흐름을 설계했습니다.</li>
-  <li>사용자 피드백에서 다른 제품의 배포 이력이 답변에 섞이는 문제를 찾아 수정했습니다. 선결제 질문에 필요한 주문·매장 관리·결제 시스템 문서가 함께 검색되도록 규칙을 보완했습니다.</li>
+  <li>사용자 피드백에서 다른 제품의 배포 이력이 답변에 섞이는 문제를 찾아 수정했습니다. 이와 별도로, 선결제 질문은 관련 제품인 주문·매장 관리·결제 시스템 문서를 함께 찾도록 주제 선택 규칙을 넓혔습니다.</li>
 </ul></div>
 <div class="detail result"><h5>결과·진행 상태</h5><p>등록 문서를 143개에서 261개로 늘리고 검색 후보 수를 조정해 누락 여부를 확인했습니다. 연결 복구와 문서 읽기 실패 알림을 추가하고 실제 질문으로 개선 결과를 검증했습니다.</p></div>
 </section>
@@ -54,21 +197,23 @@
 <h4><span class="project-number" aria-hidden="true">05</span>팀 AI 도구와 릴리스 검증 개선</h4>
 <p class="project-context">개인 작업에 쓰던 리뷰·배포·문서 점검 도구를 팀이 함께 사용할 수 있도록 정리했습니다.</p>
 <div class="detail work"><ul>
-  <li>Claude Code 스킬을 팀 플러그인으로 배포하고 저장소별 명령·브랜치를 설정으로 분리했습니다. 설정·버전 오류와 민감 정보 포함 여부를 검사하는 CI를 구성했습니다.</li>
+  <li>Claude Code 스킬을 팀 저장소에 공개·공유하고 저장소별 명령·브랜치를 설정으로 분리했습니다. 설정·버전 오류와 민감 정보 포함 여부를 검사하는 CI를 구성했습니다.</li>
   <li>두 저장소의 개발 지침을 실제 코드와 대조해 갱신했습니다. 배포 여부를 잘못 판단하는 문제는 배포 로그·태그·코드·문서를 대조하도록 고쳤습니다. 동료 코드를 리뷰하다 발견한 중복 거래 생성 가능 경로도 직접 수정했습니다.</li>
 </ul></div>
 <div class="detail result"><h5>결과·진행 상태</h5><p>직접 만든 배포 스킬을 정기 릴리스 2회와 핫픽스 1회에 사용했습니다. 광고 어드민의 릴리스 과정에는 lint·타입·빌드 검사를 추가했습니다.</p></div>
 </section>
 <section class="project">
-<h4><span class="project-number" aria-hidden="true">06</span>신규 주문 서비스의 화면·API·DB 개발</h4>
-<p class="project-context">2026년 11월부터 사내 신규 주문 서비스 시제품을 동료 개발자 한 명과 함께 이어받아 개발하고 있습니다.</p>
+<h4><span class="project-number" aria-hidden="true">06</span>구 어드민 React(BFF) 이관·인증 구조 개선 및 대규모 로그 검증</h4>
+<p class="project-context">2026년 11~12월에는 구 어드민(Vue) 기능의 신규 React 어드민 이관, 클라이언트 정적 토큰 의존을 제거하는 인증 구조 개선, 사내 의존성 취약점 전수 점검과 대규모 운영 로그 기반 정책 판단을 담당했습니다.</p>
 <div class="detail work"><ul>
-  <li>결제 상세 창과 할부 개월 저장을 React 화면, Express API, PostgreSQL 마이그레이션까지 구현해 main에 병합했습니다.</li>
-  <li>태블릿·휴대폰 주문을 구분하도록 주문 응답·웹훅·주방 주문표에 출처를 표시하고, 출처별 매출 집계를 위한 마이그레이션을 추가해 PR을 올렸습니다.</li>
+  <li>구 어드민(Vue)의 추천상품 설정 화면을 신규 React 어드민(Java 매장 API 연동 BFF·권한 코드 연동)으로 이관해 레거시 의존도를 줄였습니다.</li>
+  <li>구 어드민 클라이언트 빌드에 남아 있던 정적 토큰 2종의 호출 경로를 추적해 서버 중계 API로 전환하고, 시크릿 매니저 반영과 Datadog 트레이스 기반 운영 검증까지 완주했습니다.</li>
+  <li>사내 다수 저장소의 React 서버 컴포넌트·pnpm 보안 취약점 영향도를 전수 점검하고, 광고 바로 주문 시간 제한 정책 판단을 위해 14일치 ELB 로그 1,037만 건과 OpenSearch 국내 주문 API 로그 1,052만 건(평균 0.113초)을 집계해 Playwright 11건으로 핵심 시나리오를 검증했습니다.</li>
 </ul></div>
-<div class="detail result"><h5>결과·진행 상태</h5><p>개발 중인 시제품이며, 구형 Chromium 81과 Firefox 79·104에서 E2E 시나리오를 검증했습니다.</p></div>
+<div class="detail result"><h5>결과·진행 상태</h5><p>클라이언트 정적 토큰 의존을 제거하고 서버 중계 경로로의 운영 전환을 Datadog 트레이스로 확인했습니다. 추천상품 설정 이관, 보안 취약점 전수 점검, 운영 로그 기반 정책 근거 정리를 완료했습니다.</p></div>
 </section>
 <section class="project extra"><h4>실기기 검증과 그 밖의 작업</h4><ul>
+  <li>GeckoView에서 ChromeView 전환에 대비해 60개 Android 브리지 인터페이스의 호환성을 매핑하고 5.0.0 APK 실기기 동작을 검증했습니다.</li>
   <li>ADB·GeckoView 원격 디버깅으로 실제 태블릿을 검증하는 E2E 도구를 만들었습니다. 로고가 없는 매장의 화면 반복 전환과 장바구니 확인창 오류를 재현·수정하고, 기기 검증과 회귀 테스트를 거쳐 릴리스 브랜치에 병합했습니다.</li>
   <li>소켓 재연결 뒤 메시지 수신 채널(room)에 다시 가입하기까지 최대 30분 걸리는 원인과 주문·결제 상태 갱신에 미치는 영향을 조사해 대응 방안을 공유했습니다.</li>
   <li>사용 매장이 없는 테마를 백엔드 담당자와 확인하고 미사용 코드 142개 파일, 약 17,500줄을 제거했습니다. Sentry 오류 필터와 프로젝트별 수신 한도, 일일 보고도 구성했습니다.</li>
@@ -79,14 +224,14 @@
 <header><h3>Riad Corporation · Ria</h3><p class="muted period">2024.03 - 2025.09</p></header>
 <p class="job-role">Frontend / Product Engineer</p><p class="muted">Tech 팀 · 프론트엔드 개발 전담</p>
 <p class="company-summary">호텔 견적·예약 서비스 Ria에서 여행사·여행객용 서비스와 호텔 담당자용 견적 관리 서비스의 프론트엔드를 전담했습니다. 기획·디자인·백엔드 담당자와 협업해 모바일 예약·결제로 확장하고, 사용자 행동 지표를 바탕으로 개선했습니다.</p>
-<section class="project">
-<h4><span class="project-number" aria-hidden="true">01</span>Ria의 호텔 견적 요청서에 선택형 입력 도입</h4>
-<p class="project-context">고객이 채팅으로 여행 조건을 입력하면 AI가 요청서를 만들고 호텔 담당자가 견적을 보내는 화면을 개발했습니다. 자유 입력에서 무엇을 작성해야 할지 어려워하는 사용자가 있었습니다.</p>
+<section class="project" id="case-request">
+<h4><span class="project-number" aria-hidden="true">01</span>Ria 호텔 견적 요청서의 일정 옵션 재구성</h4>
+<p class="project-context">고객이 채팅으로 여행 조건을 입력하면 AI가 요청서를 만들고 호텔 담당자가 견적을 보내는 화면을 개발했습니다. 기존 화면에는 여행 조건을 적는 프롬프트와 그 오른쪽에 일정을 조정하는 옵션 약 12개가 함께 있었습니다.</p>
 <div class="detail work"><ul>
   <li>Fetch 스트림으로 답변·요청서를 점진적으로 표시하고, 잘못되거나 누락된 모델 응답에 필드별 검증·재입력 안내·재시도를 추가했습니다.</li>
-  <li>기획·디자인·백엔드 담당자와 ‘바로 견적’·‘호텔 추천’ 경로를 구현했습니다. 12개 입력 항목을 호텔·여행객·조식으로 나누고, 작성 후 항목별 수정 기능을 제공했습니다.</li>
+  <li>기획·디자인·백엔드 담당자와 ‘바로 견적’·‘호텔 추천’ 경로를 구현했습니다. 프롬프트 옆의 일정 옵션 약 12개를 호텔·여행객·조식 세 묶음으로 정리하고, 요청서를 작성한 뒤에도 항목별로 수정할 수 있게 했습니다.</li>
 </ul></div>
-<div class="detail result"><h5>결과·진행 상태</h5><p>제품 이벤트 로그 기준으로 요청서 제출까지의 평균 작성 시간이 <strong>10분 초과에서 3분 이하</strong>로 줄었습니다.</p></div>
+<div class="detail result"><h5>결과·진행 상태</h5><p>‘바로 견적’·‘호텔 추천’ 선택 흐름과 세 묶음 옵션으로 입력 흐름을 바꾼 뒤, 제품 이벤트 로그 기준으로 요청서 제출까지의 평균 작성 시간이 <strong>10분 초과에서 3분 이하</strong>로 줄었습니다. 스트림 표시와 응답 검증은 그 이전에 한 작업입니다.</p></div>
 </section>
 <section class="project">
 <h4><span class="project-number" aria-hidden="true">02</span>가입 장벽을 낮추기 위한 소셜 로그인 개발</h4>
@@ -112,7 +257,7 @@
 </ul></section>
 </article>
 <article class="experience compact" id="company-2">
-<header><h3>라이트하우스</h3><p class="muted period">2021.12 - 2023.01 / 2023.03 - 2024.01 (재입사)</p></header>
+<header><h3>라이트하우스</h3><p class="muted period">2021.12 - 2024.01</p></header>
 <p class="job-role">Frontend Engineer</p><p class="muted">개발팀</p>
 <p class="company-summary">돌봄 기관과 보호자가 쓰는 웹 서비스를 개발·운영하고, 패밀리케어에서 요구사항 정리·업무 분배·일정 산정·PR 리뷰를 맡았습니다.</p>
 
@@ -125,8 +270,8 @@
 </article></section>
 <section id="skills"><h2>기술</h2><dl>
 <div><dt>프론트엔드</dt><dd>React · TypeScript · Vue 3 · TanStack Query · React Hook Form · React Native / Expo</dd></div>
-<div><dt>API·DB 연동</dt><dd>Go·Ent, Express·PostgreSQL 기반 기능 개발 · OAuth · postMessage · Fetch 스트림</dd></div>
-<div><dt>품질·운영</dt><dd>Vitest · Playwright · MSW · ADB · GeckoView · OpenSearch · Sentry · GitHub Actions</dd></div>
+<div><dt>API·DB 연동</dt><dd>Go·Ent 기반 기능 개발 · OAuth · postMessage · Fetch 스트림</dd></div>
+<div><dt>품질·운영</dt><dd>Vitest · Playwright · MSW · ADB · GeckoView · OpenSearch · Sentry · Datadog · GitHub Actions</dd></div>
 <div><dt>AI 활용</dt><dd>Claude Code 스킬·플러그인 · MCP · BM25 검색 · AI 코딩 도구를 활용한 Python 봇 개발·운영</dd></div>
 </dl></section>
 <section id="side-projects"><h2>개인 프로젝트</h2>
